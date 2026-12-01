@@ -93,6 +93,8 @@
   /* ---------- Gallery filters ---------- */
   const filterBtns = $$('#filters .filter');
   const captures = $$('#captures .capture');
+  const spotlightCaptures = $$('#ewerc .capture');
+  const allCaptures = spotlightCaptures.concat(captures);
   filterBtns.forEach(btn => btn.addEventListener('click', () => {
     filterBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -108,7 +110,7 @@
   const lbCap = $('#lbCap');
   let current = -1;
 
-  const visible = () => captures.filter(c => !c.classList.contains('hide'));
+  const visible = () => allCaptures.filter(c => !c.classList.contains('hide'));
 
   const show = idx => {
     const list = visible();
@@ -131,7 +133,7 @@
   };
 
   if (lightbox && lbImg) {
-    captures.forEach(fig => fig.addEventListener('click', () => show(visible().indexOf(fig))));
+    allCaptures.forEach(fig => fig.addEventListener('click', () => show(visible().indexOf(fig))));
     $('#lbClose').addEventListener('click', close);
     $('#lbPrev').addEventListener('click', e => { e.stopPropagation(); show(current - 1); });
     $('#lbNext').addEventListener('click', e => { e.stopPropagation(); show(current + 1); });
